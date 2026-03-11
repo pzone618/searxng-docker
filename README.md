@@ -133,3 +133,14 @@ podman compose restart
 
 # 完全停止并删除卷
 podman compose down -v
+
+OpenClaw 调用方式：
+# API 端点
+http://127.0.0.1:8080
+
+# 搜索 URL 格式
+http://127.0.0.1:8080/search?q=<query>&format=json
+
+# 或者如果不需要 JSON 格式,直接用网页搜索
+http://127.0.0.1:8080/search?q=<query>
+
