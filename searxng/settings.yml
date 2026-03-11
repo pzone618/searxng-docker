@@ -2,8 +2,12 @@
 use_default_settings: true
 server:
   # base_url is defined in the SEARXNG_BASE_URL environment variable, see .env and docker-compose.yml
-  secret_key: "ultrasecretkey"  # change this!
+  secret_key: "106b1b199dc0a677f35b22d0ae8b4e98d2498e4d65b6080bacd3f04652439e20"  # change this!
   limiter: false  # enable this when running the instance for a public usage on the internet
   image_proxy: true
-redis:
+valkey:
   url: redis://redis:6379/0
+outgoing:
+  request_timeout: 10.0  # seconds
+  max_request_timeout: 15.0  # seconds
+  # proxies configuration removed - will use HTTP_PROXY and HTTPS_PROXY environment variables automatically

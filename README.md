@@ -117,3 +117,19 @@ git pull
 docker-compose pull
 docker-compose up -d
 ```
+🌐 访问地址： http://127.0.0.1:8080
+# 查看服务状态
+podman compose ps
+
+# 查看日志
+podman logs searxng
+podman logs redis
+
+# 停止服务
+podman compose down
+
+# 重启服务
+podman compose restart
+
+# 完全停止并删除卷
+podman compose down -v

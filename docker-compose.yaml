@@ -2,14 +2,17 @@ services:
   caddy:
     container_name: caddy
     image: docker.io/library/caddy:2-alpine
-    network_mode: host
     restart: unless-stopped
+    networks:
+      - searxng
+    ports:
+      - "8081:8081"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data:rw
       - caddy-config:/config:rw
     environment:
-      - SEARXNG_HOSTNAME=${SEARXNG_HOSTNAME:-http://localhost}
+      - SEARXNG_HOSTNAME=${SEARXNG_HOSTNAME:-http://localhost:8081}
       - SEARXNG_TLS=${LETSENCRYPT_EMAIL:-internal}
     logging:
       driver: "json-file"
@@ -44,7 +47,7 @@ services:
       - ./searxng:/etc/searxng:rw
       - searxng-data:/var/cache/searxng:rw
     environment:
-      - SEARXNG_BASE_URL=https://${SEARXNG_HOSTNAME:-localhost}/
+      - SEARXNG_BASE_URL=http://${SEARXNG_HOSTNAME:-localhost:8081}/
     logging:
       driver: "json-file"
       options:
