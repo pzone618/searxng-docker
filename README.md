@@ -117,30 +117,53 @@ git pull
 docker-compose pull
 docker-compose up -d
 ```
-🌐 访问地址： http://127.0.0.1:8080
+## 🚀 本地 Podman 部署指南 (MacOS Besonderities)
+
+由于 MacOS 上的 `podman machine` 虚拟环境默认仅挂载家目录 (`/Users/*`)，如果您将项目放置在外接磁盘（如 `/Volumes/LaCie/...`），在执行卷挂载时会报 `no such file or directory` 错误。
+
+**部署步骤（推荐）：**
+1. 将工程克隆或复制到您的家目录中，例如 `~/deployments/searxng-docker`
+2. 在该目录下执行服务启动命令：
+
+```bash
+# 后台启动服务
+podman compose up -d
+
 # 查看服务状态
 podman compose ps
 
-# 查看日志
-podman logs searxng
-podman logs redis
+# 查看日志 (如查看 searxng)
+podman compose logs -f searxng
+```
 
-# 停止服务
+### 🌐 服务访问与 API 调用
+
+服务启动后，推荐通过 Caddy 反向代理访问，它处理了正确的请求头和后续扩展配置：
+
+- **搜索主页 (推荐)**：[http://localhost:8081](http://localhost:8081)
+- **直接访问后端**：[http://127.0.0.1:8080](http://127.0.0.1:8080)
+
+**API / OpenClaw 调用格式：**
+```text
+# 基础地址
+http://localhost:8081
+
+# JSON 格式 API 请求
+http://localhost:8081/search?q=<query>&format=json
+
+# 直接跳出网页搜索
+http://localhost:8081/search?q=<query>
+```
+
+### 🛑 常用服务管理命令
+
+```bash
+# 停止服务 (保留数据)
 podman compose down
 
-# 重启服务
+# 重新启动服务
 podman compose restart
 
-# 完全停止并删除卷
+# 完全停止并清理所有挂载的数据卷
 podman compose down -v
-
-OpenClaw 调用方式：
-# API 端点
-http://127.0.0.1:8080
-
-# 搜索 URL 格式
-http://127.0.0.1:8080/search?q=<query>&format=json
-
-# 或者如果不需要 JSON 格式,直接用网页搜索
-http://127.0.0.1:8080/search?q=<query>
-
+```
