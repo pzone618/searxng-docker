@@ -5,6 +5,10 @@ server:
   secret_key: "106b1b199dc0a677f35b22d0ae8b4e98d2498e4d65b6080bacd3f04652439e20"  # change this!
   limiter: false  # enable this when running the instance for a public usage on the internet
   image_proxy: true
+search:
+  formats:
+    - html
+    - json
 valkey:
   url: redis://redis:6379/0
 outgoing:

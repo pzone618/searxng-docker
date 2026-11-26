@@ -5,6 +5,18 @@ caddy
 srv
 searxng/uwsgi.ini
 
+# Backups, logs and local overrides
+*.bak
+*.orig
+*.log
+.env.local
+docker-compose.override.yaml
+docker-compose.override.yml
+
+# Claude Code / MCP tooling
+.claude/
+.playwright-mcp/
+
 # macOS
 .DS_Store
 ._*
